@@ -1,0 +1,31 @@
+{
+  "api_base": "https://api.semanticscholar.org/graph/v1",
+  "search_engine": "semantic_scholar",
+  "max_results": 20,
+  "similarity_threshold": 0.7,
+  "language": "zh-CN",
+  "cache_dir": "./cache",
+  "log_level": "INFO",
+  
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8081,
+    "workers": 4
+  },
+  
+  "features": {
+    "paper_search": true,
+    "innovation_discovery": true,
+    "review_generation": true,
+    "writing_assist": true,
+    "plagiarism_check": true,
+    "learning_assist": true
+  },
+  
+  "limits": {
+    "max_search_results": 100,
+    "max_review_papers": 50,
+    "max_text_length": 50000,
+    "rate_limit_per_minute": 60
+  }
+}

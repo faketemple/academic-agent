@@ -1,0 +1,23 @@
+[Unit]
+Description=Academic Agent Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/admin/.openclaw/workspace/academic-agent
+Environment="PATH=/usr/bin:/usr/local/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/usr/bin/python3 -m gunicorn --bind 0.0.0.0:8080 --workers 4 --timeout 120 src.api_server:app
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=academic-agent
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
